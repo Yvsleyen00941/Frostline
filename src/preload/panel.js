@@ -5,6 +5,8 @@ const CHANNELS = new Set(['panel:state', 'panel:shown']);
 
 contextBridge.exposeInMainWorld('frost', {
   platform: process.platform,
+  // Microsoft Store (MSIX) build: Windows ignores the Run key from a packaged app, so login launch is hidden there.
+  store: !!process.windowsStore,
   get: () => ipcRenderer.invoke('panel:get'),
   stats: () => ipcRenderer.invoke('panel:stats'),
   set: (key, value) => ipcRenderer.send('panel:set', key, value),

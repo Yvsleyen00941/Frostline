@@ -205,7 +205,7 @@ function applySetting(key, value) {
     if (value) wake();
     else command('snooze');
   }
-  if (key === 'launchAtLogin') {
+  if (key === 'launchAtLogin' && !process.windowsStore) {
     try { app.setLoginItemSettings({ openAtLogin: !!value, openAsHidden: true }); } catch { /* unsupported */ }
   }
   broadcast('overlay:settings', settings.all());

@@ -29,7 +29,7 @@
   "build": {
     "appId": "com.yorben.Frostline",
     "productName": "Frostline",
-    "copyright": "\u00a9 2026 Yorben Vander Sleyen",
+    "copyright": "© 2026 Yorben Vander Sleyen",
     "directories": {
       "output": "dist",
       "buildResources": "build"
@@ -110,6 +110,19 @@
     },
     "portable": {
       "artifactName": "Frostline-Windows-x64-Portable-v${version}.${ext}"
+    },
+    "appx": {
+      "applicationId": "Frostline",
+      "displayName": "Frostline",
+      "publisherDisplayName": "Yorben Vander Sleyen",
+      "identityName": "YorbenVanderSleyen.Frostline",
+      "publisher": "CN=0CEE3EBC-7452-4DC9-A5A0-45E3E8D21C47",
+      "backgroundColor": "transparent",
+      "languages": [
+        "en-US"
+      ],
+      "addAutoLaunchExtension": false,
+      "artifactName": "Frostline-Store-x64-v${version}.${ext}"
     }
   },
   "homepage": "https://yorben.me/frostline/",

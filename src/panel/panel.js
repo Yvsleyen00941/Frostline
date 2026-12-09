@@ -5,6 +5,7 @@ const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
 document.body.classList.add(api.platform === 'win32' ? 'win' : 'mac');
+if (api.store) document.body.classList.add('store');
 
 let settings = {};
 let runtime = {};

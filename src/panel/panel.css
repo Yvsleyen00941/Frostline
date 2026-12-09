@@ -183,6 +183,7 @@ input[type=range]:active::-webkit-slider-thumb { transform: scale(1.18); box-sha
 
 /* toggles */
 .toggles { padding: 4px 14px; }
+.store .toggles { display: none; }
 .toggle { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; }
 .toggle + .toggle { border-top: 1px solid rgba(255, 255, 255, 0.06); }
 .toggle span { display: flex; flex-direction: column; gap: 2px; }
