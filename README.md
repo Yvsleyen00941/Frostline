@@ -7,7 +7,9 @@
 
 Snow piles up on your windows. A little red plow comes to clear it.
 
-**Download v0.1.0:** [Windows installer](https://github.com/Yvsleyen00941/Frostline/releases/download/v0.1.0/Frostline-Windows-x64-Setup-v0.1.0.exe) · [Windows portable](https://github.com/Yvsleyen00941/Frostline/releases/download/v0.1.0/Frostline-Windows-x64-Portable-v0.1.0.exe) · [Mac (Apple silicon)](https://github.com/Yvsleyen00941/Frostline/releases/download/v0.1.0/Frostline-macOS-arm64-v0.1.0.dmg) · [Mac (Intel)](https://github.com/Yvsleyen00941/Frostline/releases/download/v0.1.0/Frostline-macOS-x64-v0.1.0.dmg) · free, no account
+<a href="https://apps.microsoft.com/detail/9nzhkqnk4cg5?referrer=appbadge&mode=direct"><img src="https://get.microsoft.com/images/en-us%20dark.svg" width="200" alt="Download from the Microsoft Store"></a>
+
+**Download v0.1.0:** [Microsoft Store](https://apps.microsoft.com/detail/9nzhkqnk4cg5?referrer=appbadge&mode=direct) · [Windows installer](https://github.com/Yvsleyen00941/Frostline/releases/download/v0.1.0/Frostline-Windows-x64-Setup-v0.1.0.exe) · [Windows portable](https://github.com/Yvsleyen00941/Frostline/releases/download/v0.1.0/Frostline-Windows-x64-Portable-v0.1.0.exe) · [Mac (Apple silicon)](https://github.com/Yvsleyen00941/Frostline/releases/download/v0.1.0/Frostline-macOS-arm64-v0.1.0.dmg) · [Mac (Intel)](https://github.com/Yvsleyen00941/Frostline/releases/download/v0.1.0/Frostline-macOS-x64-v0.1.0.dmg) · free, no account
 
 Frostline is a free, open-source snow app for Mac and Windows. It lets it snow on your desktop, for real. Flakes land on the top edge of every open window and pile up
 into soft, lumpy drifts that hang over the edge. They slide off rounded corners, fly off when you fling a window
@@ -24,12 +26,14 @@ This is version 0.1, the first public version, for macOS and Windows.
 
 - **Mac:** download the `.dmg` for your Mac from [Releases](https://github.com/Yvsleyen00941/Frostline/releases/latest):
   `arm64` for Apple silicon, `x64` for Intel. Open it and drag Frostline to Applications.
-- **Windows:** download `Frostline-Windows-x64-Setup-v0.1.0.exe` (installs per user, no admin needed) or the
+- **Windows:** get it from the [Microsoft Store](https://apps.microsoft.com/detail/9nzhkqnk4cg5?referrer=appbadge&mode=direct): it installs without a SmartScreen warning and
+  updates itself. Or download `Frostline-Windows-x64-Setup-v0.1.0.exe` (installs per user, no admin needed) or the
   portable `.exe`, which runs without installing.
 - **Homebrew:** `brew install --cask Yvsleyen00941/tap/frostline`
 
-Frostline isn't notarized or code-signed. On a Mac, the first time, go to System Settings → Privacy & Security
-and click Open Anyway. On Windows, SmartScreen may warn you: click More info → Run anyway. Frostline lives in
+The `.dmg` and `.exe` downloads aren't notarized or code-signed. On a Mac, the first time, go to System Settings → Privacy & Security
+and click Open Anyway. On Windows, SmartScreen may warn you about the `.exe`: click More info → Run anyway. The Microsoft Store
+version is signed by Microsoft, so it doesn't warn. Frostline lives in
 the menu bar (Mac) or the notification area (Windows) and has no Dock or taskbar icon.
 
 Step by step: [snow on your Mac desktop](https://yorben.me/guides/snow-on-mac-desktop/) and
