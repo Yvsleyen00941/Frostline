@@ -1,7 +1,7 @@
 {
   "name": "frostline",
   "productName": "Frostline",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Snow piles up on your windows. A little red plow comes to clear it.",
   "main": "src/main/main.js",
   "author": {
@@ -113,7 +113,7 @@
     },
     "appx": {
       "applicationId": "Frostline",
-      "displayName": "Frostline",
+      "displayName": "Frostline: Desktop Snow",
       "publisherDisplayName": "Yorben Vander Sleyen",
       "identityName": "YorbenVanderSleyen.Frostline",
       "publisher": "CN=0CEE3EBC-7452-4DC9-A5A0-45E3E8D21C47",
