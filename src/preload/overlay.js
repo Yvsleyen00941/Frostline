@@ -34,6 +34,22 @@ function windows() {
   return out;
 }
 
+// Windows taskbars on this display, in local DIP (empty on the Mac)
+function taskbars() {
+  if (!display || !native.taskbars) return [];
+  let list;
+  try { list = native.taskbars(); } catch { return []; }
+  const W = display.bounds.width, H = display.bounds.height;
+  const out = [];
+  for (const t of list) {
+    const p = toLocal(t.x, t.y);
+    const lw = t.w / p.s, lh = t.h / p.s;
+    if (p.x >= W || p.y >= H || p.x + lw <= 0 || p.y + lh <= 0) continue;
+    out.push({ x: p.x, y: p.y, w: lw, h: lh, topmost: t.topmost !== false });
+  }
+  return out;
+}
+
 function cursor() {
   if (!display) return null;
   let c;
@@ -54,6 +70,7 @@ contextBridge.exposeInMainWorld('frost', {
     return init;
   },
   windows,
+  taskbars,
   cursor,
   on: (channel, cb) => {
     if (!CHANNELS.has(channel)) return;

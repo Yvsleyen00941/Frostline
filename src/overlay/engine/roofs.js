@@ -1,4 +1,5 @@
-// Snow ledges ("roofs"): one height-field per window top edge, plus one for the ground (screen bottom).
+// Snow ledges ("roofs"): one height-field per window top edge, plus one for the ground (the bottom of the
+// screen, or on Windows the bottom of the work area: on top of the taskbar).
 // Heights are in DIP. Snow behaves like a cohesive granular material: it settles to an angle of repose,
 // slides off rounded window corners, spills over the ends in clumps and flies off when a window is jerked.
 
@@ -222,15 +223,18 @@ export class Ledges {
     this.ground.depth = 0.0;
     this.list = [];              // visible window roofs, front-to-back
     this.windows = [];           // raw windows (local DIP) front-to-back
+    this.clip = null;            // {x0,y0,x1,y1}: the part of the display snow may show in (null = all of it)
     this.time = 0;
   }
 
   /**
-   * windows: [{id,x,y,w,h,z}] front-to-back. env: { W, H, topLimit, radius, maxWindowSnow, onSpill, onShed }
+   * windows: [{id,x,y,w,h,z}] front-to-back.
+   * env: { W, H, topLimit, radius, maxWindowSnow, maxGroundSnow, onSpill, ground?: {x,y,w}, clip?: {x0,y0,x1,y1} }
    */
   sync(windows, dt, env) {
     this.time += dt;
     this.windows = windows;
+    this.clip = env.clip || null;
     const seen = new Set();
     const list = [];
     for (const win of windows) {
@@ -279,17 +283,20 @@ export class Ledges {
     if (this.parked.size > 64) {
       for (const [id, r] of this.parked) if (this.time - r.lastSeen > 1800) this.parked.delete(id);
     }
-    // ground
+    // ground: the bottom of the screen, unless something (the Windows taskbar) claims that strip
     const g = this.ground;
-    g.x = 0; g.y = env.H; g.z = -1;
-    g.setGeometry(env.W, 0, null);
+    const gr = env.ground || { x: 0, y: env.H, w: env.W };
+    g.x = gr.x; g.y = gr.y; g.z = -1;
+    g.setGeometry(Math.max(CELL * 2, gr.w), 0, null);
     g.maxH = env.maxGroundSnow;
     g.clampTo(g.maxH);
     this.list = list;
   }
 
-  /** is the point hidden behind a window that is in front of z-index `z`? */
+  /** is the point hidden: outside the clip (under the taskbar) or behind a window in front of z-index `z`? */
   occluded(px, py, z) {
+    const c = this.clip;
+    if (c && (px < c.x0 || px > c.x1 || py < c.y0 || py > c.y1)) return true;
     const ws = this.windows;
     for (let i = 0; i < ws.length; i++) {
       const w = ws[i];
@@ -314,9 +321,10 @@ export class Ledges {
       }
     }
     const g = this.ground;
-    if (px >= 0 && px <= g.w) {
-      const sy = g.surfaceY(px);
-      if (y1 >= sy) return { roof: g, lx: px, sy };
+    const glx = px - g.x;
+    if (glx >= 0 && glx <= g.w) {
+      const sy = g.surfaceY(glx);
+      if (y1 >= sy) return { roof: g, lx: glx, sy };
     }
     return null;
   }

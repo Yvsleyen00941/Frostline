@@ -9,4 +9,4 @@ try {
 } catch (e) {
   error = e;
 }
-module.exports = impl || { listWindows: () => [], cursor: () => null, physical: false, error };
+module.exports = impl || { listWindows: () => [], cursor: () => null, taskbars: () => [], physical: false, error };

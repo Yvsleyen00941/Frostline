@@ -18,6 +18,11 @@
   #c { position: fixed; inset: 0; pointer-events: none; z-index: 1000; }
   #ctl { position: fixed; left: 12px; bottom: 12px; z-index: 2000; display: flex; gap: 6px; flex-wrap: wrap; }
   #ctl button { font: 600 12px system-ui; padding: 7px 10px; border-radius: 8px; border: 0; background: rgba(255,255,255,.9); cursor: pointer; }
+  /* fake Windows taskbar (?platform=win32&taskbar=…). It sits *under* the snow canvas on purpose: the worst case,
+     when the overlay is in front of the real taskbar, so any snow drawn over it shows. */
+  #taskbar { position: fixed; z-index: 900; display: none; background: rgba(32,34,40,.92); box-shadow: 0 0 0 1px rgba(255,255,255,.08) inset;
+    transition: transform .2s ease; color: #ccd; font: 600 12px "Segoe UI", system-ui; align-items: center; justify-content: center; gap: 14px; }
+  #taskbar i { width: 22px; height: 22px; border-radius: 5px; background: linear-gradient(135deg, #4aa3ff, #1660d8); display: inline-block; }
 </style>
 </head>
 <body>
@@ -25,6 +30,7 @@
 <div class="win" data-id="1" style="left:90px;top:120px;width:560px;height:360px"><div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>&nbsp; Finder</div><div class="body">Coding · Extensions · Gifs · Marketing</div></div>
 <div class="win dark" data-id="2" style="left:520px;top:300px;width:620px;height:380px"><div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>&nbsp; Spotify</div><div class="body">Last Christmas — Wham!</div></div>
 <div class="win" data-id="3" style="left:880px;top:90px;width:420px;height:240px"><div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>&nbsp; Notes</div><div class="body">Buy gifts 🎁</div></div>
+<div id="taskbar"><i></i><i></i><i></i><i></i><span>taskbar</span></div>
 <canvas id="c"></canvas>
 <div id="ctl">
   <button data-c="bury">Bury</button><button data-c="plow">Plow</button><button data-c="clear">Clear</button>
@@ -50,13 +56,54 @@
   const settings = { enabled: true, snowfall: 0.42, accumulation: 0.5, wind: 0.3, plowIntervalMin: 60, idleBoost: true, idleOnly: false, idleThresholdMin: 2, backgroundSnow: true, frost: true, cursorInteraction: true, shakeToShed: true, quality: 'high' };
   const params = new URLSearchParams(location.search);
   for (const [k, v] of params) if (k in settings) settings[k] = isNaN(+v) ? v : +v;
+  // ?platform=win32&taskbar=bottom|top|left|right|auto: a fake Windows taskbar. 'auto' is an auto-hidden one
+  // at the bottom: it slides in when the mouse touches the bottom edge (or with the Taskbar button).
+  const platform = params.get('platform') || 'darwin';
+  const tbMode = params.get('taskbar');
+  const TB = 48;
+  const tb = document.getElementById('taskbar');
+  let tbShown = tbMode && tbMode !== 'auto';
+  let tbFullscreen = false; // frost.setFullscreen(true): a fullscreen app covers the taskbar
+  function placeTaskbar() {
+    if (!tbMode) return;
+    const edge = tbMode === 'auto' ? 'bottom' : tbMode;
+    Object.assign(tb.style, { display: 'flex', left: '', right: '', top: '', bottom: '', width: '', height: '' });
+    if (edge === 'bottom' || edge === 'top') Object.assign(tb.style, { left: 0, right: 0, height: TB + 'px', [edge]: 0 });
+    else Object.assign(tb.style, { top: 0, bottom: 0, width: TB + 'px', [edge]: 0, flexDirection: 'column' });
+    tb.style.transform = tbMode === 'auto' && !tbShown ? `translateY(${TB - 2}px)` : '';
+    const ctl = document.getElementById('ctl');
+    ctl.style.bottom = (edge === 'bottom' ? TB + 12 : 12) + 'px';
+    ctl.style.left = (edge === 'left' ? TB + 12 : 12) + 'px';
+  }
+  function workArea() {
+    const b = { x: window.screenX, y: window.screenY, width: innerWidth, height: innerHeight };
+    if (!tbMode || tbMode === 'auto') return b;
+    if (tbMode === 'bottom') return { ...b, height: b.height - TB };
+    if (tbMode === 'top') return { ...b, y: b.y + TB, height: b.height - TB };
+    if (tbMode === 'left') return { ...b, x: b.x + TB, width: b.width - TB };
+    return { ...b, width: b.width - TB };
+  }
+  function displayInfo() {
+    return { id: 1, bounds: { x: window.screenX, y: window.screenY, width: innerWidth, height: innerHeight }, workArea: workArea(), scaleFactor: devicePixelRatio };
+  }
+  placeTaskbar();
+  if (tbMode === 'auto') {
+    addEventListener('mousemove', (e) => {
+      const want = e.clientY >= innerHeight - 3 || (tbShown && e.clientY >= innerHeight - TB);
+      if (want !== tbShown) { tbShown = want; placeTaskbar(); }
+    });
+  }
+  addEventListener('resize', () => { placeTaskbar(); if (handlers['overlay:display']) handlers['overlay:display'](displayInfo()); });
   window.frost = {
-    platform: 'darwin',
+    platform,
     hello: async () => ({
-      display: { id: 1, bounds: { x: window.screenX, y: window.screenY, width: innerWidth, height: innerHeight }, workArea: { x: window.screenX, y: window.screenY + 0, width: innerWidth, height: innerHeight }, scaleFactor: devicePixelRatio },
+      display: displayInfo(),
       settings, runtime: { active: true }, idle: 0,
     }),
     windows: () => order.map((w, i) => { const r = w.getBoundingClientRect(); return { id: +w.dataset.id, x: r.left, y: r.top, w: r.width, h: r.height, z: i }; }),
+    taskbars: () => { if (!tbMode) return []; const r = tb.getBoundingClientRect(); return [{ x: r.left, y: r.top, w: r.width, h: r.height, topmost: !tbFullscreen }]; },
+    setFullscreen: (on) => { tbFullscreen = on; tb.style.visibility = on ? 'hidden' : ''; },
+    setTaskbar: (shown) => { tbShown = shown; placeTaskbar(); },
     cursor: () => ({ ...mouse }),
     on: (ch, cb) => { handlers[ch] = cb; },
     stats: (s) => { window.__stats = s; },
@@ -66,6 +113,12 @@
   let idle = false;
   document.getElementById('idle').onclick = (e) => { idle = !idle; e.target.textContent = 'Idle: ' + (idle ? 'on' : 'off'); handlers['overlay:idle'](idle ? 900 : 0); };
   document.getElementById('light').onclick = () => document.body.classList.toggle('light');
+  if (tbMode === 'auto') {
+    const b = document.createElement('button');
+    b.textContent = 'Taskbar';
+    b.onclick = () => window.frost.setTaskbar(!tbShown);
+    document.getElementById('ctl').appendChild(b);
+  }
 </script>
 <script type="module" src="../src/overlay/app.js"></script>
 </body>
