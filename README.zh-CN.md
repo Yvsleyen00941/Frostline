@@ -11,7 +11,7 @@
 
 <a href="https://apps.microsoft.com/detail/9nzhkqnk4cg5?referrer=appbadge&mode=direct"><img src="https://get.microsoft.com/images/zh-cn%20dark.svg" width="200" alt="从 Microsoft Store 获取"></a>
 
-**下载 v0.1.0：** [Microsoft Store](https://apps.microsoft.com/detail/9nzhkqnk4cg5?referrer=appbadge&mode=direct) · [Windows 安装版](https://github.com/Yvsleyen00941/Frostline/releases/download/v0.1.0/Frostline-Windows-x64-Setup-v0.1.0.exe) · [Windows 便携版](https://github.com/Yvsleyen00941/Frostline/releases/download/v0.1.0/Frostline-Windows-x64-Portable-v0.1.0.exe) · [Mac（Apple 芯片）](https://github.com/Yvsleyen00941/Frostline/releases/download/v0.1.0/Frostline-macOS-arm64-v0.1.0.dmg) · [Mac（Intel）](https://github.com/Yvsleyen00941/Frostline/releases/download/v0.1.0/Frostline-macOS-x64-v0.1.0.dmg) · 免费，无需注册
+**下载 v0.1.1：** [Microsoft Store](https://apps.microsoft.com/detail/9nzhkqnk4cg5?referrer=appbadge&mode=direct) · [Windows 安装版](https://github.com/Yvsleyen00941/Frostline/releases/download/v0.1.1/Frostline-Windows-x64-Setup-v0.1.1.exe) · [Windows 便携版](https://github.com/Yvsleyen00941/Frostline/releases/download/v0.1.1/Frostline-Windows-x64-Portable-v0.1.1.exe) · [Mac（Apple 芯片）](https://github.com/Yvsleyen00941/Frostline/releases/download/v0.1.1/Frostline-macOS-arm64-v0.1.1.dmg) · [Mac（Intel）](https://github.com/Yvsleyen00941/Frostline/releases/download/v0.1.1/Frostline-macOS-x64-v0.1.1.dmg) · 免费，无需注册
 
 Frostline 是一个免费、开源的桌面下雪应用，支持 Mac 和 Windows。它让你的桌面真的下雪：雪花落在每个打开的窗口顶部，
 慢慢堆成松软、起伏的雪堆，从窗口边缘垂下来。雪会从圆角滑落，甩动窗口时会被甩飞，鼠标划过也会把雪扫开。
@@ -28,7 +28,7 @@ Frostline 是一个免费、开源的桌面下雪应用，支持 Mac 和 Windows
 - **Mac：** 从 [Releases](https://github.com/Yvsleyen00941/Frostline/releases/latest) 下载适合你的 Mac 的 `.dmg`：
   Apple 芯片选 `arm64`，Intel 选 `x64`。打开后把 Frostline 拖进“应用程序”。
 - **Windows：** 从 [Microsoft Store](https://apps.microsoft.com/detail/9nzhkqnk4cg5?referrer=appbadge&mode=direct) 获取：安装时不会出现 SmartScreen 警告，
-  而且会自动更新。也可以下载 `Frostline-Windows-x64-Setup-v0.1.0.exe`（按用户安装，不需要管理员权限），
+  而且会自动更新。也可以下载 `Frostline-Windows-x64-Setup-v0.1.1.exe`（按用户安装，不需要管理员权限），
   或者不用安装、直接运行的便携版 `.exe`。
 - **Homebrew：** `brew install --cask Yvsleyen00941/tap/frostline`
 
