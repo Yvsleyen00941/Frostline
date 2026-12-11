@@ -60,6 +60,42 @@ function layout() {
   if (renderer) renderer.resize(S.W, S.H, S.dpr);
 }
 
+// ------------------------------------------------------------------ the Windows taskbar
+// The overlay covers the whole display, taskbar included, and both are always-on-top windows: which of the two
+// is in front keeps changing (clicking the taskbar, Win+D, Show desktop…). So the snow keeps off the taskbar
+// itself. The ground lies at the bottom of the work area, on top of the taskbar (or at the screen edge when the
+// taskbar sits on another edge or hides itself), and nothing is drawn over a taskbar that is showing, including
+// an auto-hidden one that has slid in. A fullscreen app (video, game) covers the taskbar and Explorer then drops
+// it from always-on-top: the snow gets the whole display back, as before. On the Mac nothing changes.
+const area = { top: 0, ground: { x: 0, y: 0, w: 0 }, clip: { x0: 0, y0: 0, x1: 0, y1: 0 } };
+function screenArea() {
+  if (api.platform !== 'win32' || !S.display || !S.display.workArea) return null;
+  const b = S.display.bounds, wa = S.display.workArea;
+  const bars = api.taskbars ? api.taskbars() : [];
+  const fullscreen = bars.length > 0 && bars.every((t) => !t.topmost);
+  let x0 = Math.max(0, wa.x - b.x - S.offX), y0 = Math.max(0, wa.y - b.y - S.offY);
+  let x1 = Math.min(S.W, wa.x + wa.width - b.x - S.offX), y1 = Math.min(S.H, wa.y + wa.height - b.y - S.offY);
+  // a work area that doesn't fit this display (stale display data) is no use: take the whole display
+  if (fullscreen || x1 - x0 < S.W * 0.5 || y1 - y0 < S.H * 0.5) { x0 = 0; y0 = 0; x1 = S.W; y1 = S.H; }
+  area.top = y0;
+  area.ground.x = x0; area.ground.y = y1; area.ground.w = x1 - x0;
+  // cut out every taskbar that is on screen right now; an auto-hidden one leaves a sliver of a pixel or two
+  const c = area.clip;
+  c.x0 = x0; c.y0 = y0; c.x1 = x1; c.y1 = y1;
+  for (const t of bars) {
+    if (!t.topmost) continue;
+    const ix0 = Math.max(0, t.x), iy0 = Math.max(0, t.y);
+    const ix1 = Math.min(S.W, t.x + t.w), iy1 = Math.min(S.H, t.y + t.h);
+    const iw = ix1 - ix0, ih = iy1 - iy0;
+    if (iw <= 3 || ih <= 3) continue;
+    if (iw >= ih) {
+      if (iy0 + ih / 2 > S.H / 2) c.y1 = Math.min(c.y1, iy0); else c.y0 = Math.max(c.y0, iy1);
+    } else if (ix0 + iw / 2 > S.W / 2) c.x1 = Math.min(c.x1, ix0);
+    else c.x0 = Math.max(c.x0, ix1);
+  }
+  return area;
+}
+
 // ------------------------------------------------------------------ helpers
 function idleFactor() {
   const th = (S.settings.idleThresholdMin || 2) * 60;
@@ -209,14 +245,18 @@ function step(dt) {
   // on macOS a little snow may creep up into the menu bar, so even maximized windows get a ledge
   const menuBar = S.display ? S.display.workArea.y - S.display.bounds.y : 0;
   const topLimit = (menuBar > 4 && api.platform === 'darwin' ? menuBar - 9 : menuBar) - S.offY;
+  const A = screenArea();
+  const GH = A ? A.ground.y - A.top : S.H;
   const maxWindow = 24 + 22 * S.buryLevel;
-  const maxGround = Math.min(S.H * 0.08, 64) + (S.H * 0.36 - Math.min(S.H * 0.08, 64)) * S.buryLevel;
+  const maxGround = Math.min(GH * 0.08, 64) + (GH * 0.36 - Math.min(GH * 0.08, 64)) * S.buryLevel;
   ledges.sync(raw, dt, {
     W: S.W, H: S.H, topLimit,
     radius: api.platform === 'win32' ? 8 : 12,
     maxWindowSnow: maxWindow,
     maxGroundSnow: maxGround,
     onSpill: spill,
+    ground: A ? A.ground : null,
+    clip: A ? A.clip : null,
   });
 
   // cursor
@@ -307,10 +347,10 @@ function step(dt) {
   if (S.bury > 0) {
     const g = ledges.ground;
     const ramp = Math.min(1, (22 - S.bury) / 4) * Math.min(1, S.bury / 2);
-    const total = dt * S.W * 11 * ramp;
+    const total = dt * g.w * 11 * ramp;
     const drops = 24;
     for (let k2 = 0; k2 < drops; k2++) {
-      const x = Math.random() * S.W;
+      const x = Math.random() * g.w;
       const dune = 1 + 0.55 * Math.sin(x * 0.0042 + g.seed) + 0.3 * Math.sin(x * 0.011 + g.seed * 2) + 0.15 * Math.sin(x * 0.029);
       g.deposit(x, (total / drops) * Math.max(0.15, dune), 70);
     }
@@ -405,7 +445,7 @@ function frame(ts) {
   }
 
   step(dt);
-  renderer.render({ windows: ledges.windows, roofs: ledges.list, ground: ledges.ground, plows, P, frost: S.frost, time: S.time });
+  renderer.render({ windows: ledges.windows, roofs: ledges.list, ground: ledges.ground, plows, P, frost: S.frost, time: S.time, clip: ledges.clip });
   if (S.snapshot) { debugSnapshot(S.snapshot); S.snapshot = null; }
 
   // stats / fps
@@ -422,7 +462,7 @@ function frame(ts) {
 
   // go to sleep when there is nothing left to draw and nothing on its way
   if (!anythingVisible() && targetIntensity() <= 0) {
-    renderer.render({ windows: [], roofs: [], ground: ledges.ground, plows: [], P, frost: 0, time: S.time });
+    renderer.render({ windows: [], roofs: [], ground: ledges.ground, plows: [], P, frost: 0, time: S.time, clip: ledges.clip });
     S.running = false;
     if (!S.active) api.hideMe();
   }
@@ -501,7 +541,7 @@ async function boot() {
     // deterministic fast-forward for visual testing (works even when rAF is throttled)
     advance(seconds, dt = 1 / 60) {
       for (let t = 0; t < seconds; t += dt) step(dt);
-      renderer.render({ windows: ledges.windows, roofs: ledges.list, ground: ledges.ground, plows, P, frost: S.frost, time: S.time });
+      renderer.render({ windows: ledges.windows, roofs: ledges.list, ground: ledges.ground, plows, P, frost: S.frost, time: S.time, clip: ledges.clip });
       return { n: P.n, roofs: ledges.list.map((r) => +(r.peak || 0).toFixed(1)), ground: +(ledges.ground.peak || 0).toFixed(1), plows: plows.length };
     },
   };

@@ -270,13 +270,28 @@ export class Renderer {
     gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, batch.n);
   }
 
+  /** clip rect (DIP) → device pixels, rounded inward so not a single pixel lands on what it keeps out */
+  clipPixels(clip) {
+    const dpr = this.dpr, cw = this.canvas.width, ch = this.canvas.height;
+    const x0 = Math.max(0, Math.ceil(clip.x0 * dpr - 0.01)), x1 = Math.min(cw, Math.floor(clip.x1 * dpr + 0.01));
+    const y0 = Math.max(0, Math.ceil(clip.y0 * dpr - 0.01)), y1 = Math.min(ch, Math.floor(clip.y1 * dpr + 0.01));
+    return { x: x0, y: ch - Math.max(y0, y1), w: Math.max(0, x1 - x0), h: Math.max(0, y1 - y0) };
+  }
+
   // ------------------------------------------------------------------ frame
-  render({ windows, roofs, ground, plows, P, frost, time }) {
+  // clip: optional {x0,y0,x1,y1} in DIP. Nothing is drawn outside it (on Windows: the taskbar).
+  render({ windows, roofs, ground, plows, P, frost, time, clip }) {
     const gl = this.gl;
     const W = this.W, H = this.H;
     gl.viewport(0, 0, this.canvas.width, this.canvas.height);
+    gl.disable(gl.SCISSOR_TEST);
     gl.depthMask(true);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    const cp = clip ? this.clipPixels(clip) : null;
+    if (cp) {
+      gl.enable(gl.SCISSOR_TEST);
+      gl.scissor(cp.x, cp.y, cp.w, cp.h);
+    }
 
     // 1) occluders → depth only
     const occCount = this.buildOccluders(windows);
@@ -343,16 +358,21 @@ export class Renderer {
     this.drawBatch(this.batches.add);
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
 
-    // 5) frost creeping in from the corners
-    if (frost > 0.004) {
+    // 5) frost creeping in from the corners (of the clip rect: on Windows it grows from above the taskbar)
+    if (frost > 0.004 && (!cp || (cp.w > 0 && cp.h > 0))) {
       gl.disable(gl.DEPTH_TEST);
       gl.useProgram(this.frost.p);
-      gl.uniform2f(this.frost.u.u_res, W, H);
+      if (cp) {
+        gl.viewport(cp.x, cp.y, cp.w, cp.h);
+        gl.uniform2f(this.frost.u.u_res, cp.w / this.dpr, cp.h / this.dpr);
+      } else gl.uniform2f(this.frost.u.u_res, W, H);
       gl.uniform1f(this.frost.u.u_amount, frost);
       gl.uniform1f(this.frost.u.u_time, time);
       gl.bindVertexArray(this.frostVao);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      if (cp) gl.viewport(0, 0, this.canvas.width, this.canvas.height);
     }
     gl.bindVertexArray(null);
+    if (cp) gl.disable(gl.SCISSOR_TEST);
   }
 }

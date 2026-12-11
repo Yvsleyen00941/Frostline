@@ -115,8 +115,9 @@ npm run dist:win   # Windows 安装版 + 便携版 .exe（在 Mac 上也能构�
 
 调整画面时，`dev/harness.html` 会在浏览器里、在可以拖动的假窗口上运行覆盖层
 （`python3 dev/serve.py 5318`，然后打开 `http://localhost:5318/dev/harness.html`）。在控制台里，
-`__frost.command({type: 'bury'})` 会开始一场暴风雪，`__frost.advance(seconds)` 可以快进。`npm run capture`
-会从 `dev/showcase.html` 渲染出这些图片和演示视频。
+`__frost.command({type: 'bury'})` 会开始一场暴风雪，`__frost.advance(seconds)` 可以快进。加上
+`?platform=win32&taskbar=bottom`（或 `top`、`left`、`right`，`auto` 表示自动隐藏的任务栏）会显示一个假的 Windows
+任务栏。`npm run capture` 会从 `dev/showcase.html` 渲染出这些图片和演示视频。
 
 ## 许可证
 

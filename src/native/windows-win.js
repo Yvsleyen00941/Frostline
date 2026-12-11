@@ -20,12 +20,14 @@ const GetWindowThreadProcessId = user32.func('GetWindowThreadProcessId', 'uint32
 const GetClassNameW = user32.func('GetClassNameW', 'int32_t', [HWND, 'void *', 'int32_t']);
 const GetWindowRect = user32.func('GetWindowRect', 'int32_t', [HWND, koffi.out(koffi.pointer(RECT))]);
 const GetCursorPos = user32.func('GetCursorPos', 'int32_t', [koffi.out(koffi.pointer(POINT))]);
+const FindWindowExW = user32.func('FindWindowExW', HWND, [HWND, HWND, 'str16', 'str16']);
 const DwmGetWindowAttributeRect = dwmapi.func('DwmGetWindowAttribute', 'int32_t', [HWND, 'uint32_t', koffi.out(koffi.pointer(RECT)), 'uint32_t']);
 const DwmGetWindowAttributeU32 = dwmapi.func('DwmGetWindowAttribute', 'int32_t', [HWND, 'uint32_t', koffi.out(koffi.pointer('uint32_t')), 'uint32_t']);
 
 const GW_HWNDNEXT = 2;
 const GWL_STYLE = -16;
 const GWL_EXSTYLE = -20;
+const WS_EX_TOPMOST = 0x00000008;
 const WS_EX_TOOLWINDOW = 0x00000080;
 const WS_EX_APPWINDOW = 0x00040000;
 const WS_EX_TRANSPARENT = 0x00000020;
@@ -89,4 +91,30 @@ function cursor() {
   return { x: pt.x, y: pt.y };
 }
 
-module.exports = { listWindows, cursor, physical: true };
+// The taskbars (the main one and one per extra display), in physical pixels. They are left out of
+// listWindows: snow doesn't land on them, the overlay keeps clear of them (see screenArea in overlay/app.js).
+// An auto-hidden taskbar is reported too: when it has slid away only a sliver of it is still on screen.
+// `topmost` goes false while a fullscreen app (video, game) covers the taskbar: Explorer drops it down then.
+const TASKBAR_CLASSES = ['Shell_TrayWnd', 'Shell_SecondaryTrayWnd'];
+const barRect = {};
+
+function taskbars() {
+  const out = [];
+  for (const cls of TASKBAR_CLASSES) {
+    let h = null;
+    for (let guard = 0; guard < 16; guard++) {
+      h = FindWindowExW(null, h, cls, null);
+      if (!h) break;
+      if (!IsWindowVisible(h)) continue;
+      if (DwmGetWindowAttributeU32(h, DWMWA_CLOAKED, u32, 4) === 0 && u32[0] !== 0) continue;
+      if (!GetWindowRect(h, barRect)) continue;
+      const w = barRect.right - barRect.left, hh = barRect.bottom - barRect.top;
+      if (w <= 0 || hh <= 0) continue;
+      const topmost = (GetWindowLongW(h, GWL_EXSTYLE) & WS_EX_TOPMOST) !== 0;
+      out.push({ x: barRect.left, y: barRect.top, w, h: hh, topmost });
+    }
+  }
+  return out;
+}
+
+module.exports = { listWindows, cursor, taskbars, physical: true };

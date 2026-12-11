@@ -127,8 +127,9 @@ npm run dist:win   # Windows installer + portable .exe (works from a Mac too)
 
 For working on the visuals, `dev/harness.html` runs the overlay in a browser over fake windows you can drag
 (`python3 dev/serve.py 5318`, then open `http://localhost:5318/dev/harness.html`). In the console,
-`__frost.command({type: 'bury'})` starts a blizzard and `__frost.advance(seconds)` fast-forwards. `npm run capture`
-renders the pictures and the demo clip from `dev/showcase.html`.
+`__frost.command({type: 'bury'})` starts a blizzard and `__frost.advance(seconds)` fast-forwards. Add
+`?platform=win32&taskbar=bottom` (or `top`, `left`, `right`, `auto` for an auto-hidden one) for a fake Windows
+taskbar. `npm run capture` renders the pictures and the demo clip from `dev/showcase.html`.
 
 ## License
 
