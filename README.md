@@ -94,6 +94,19 @@ Frostline reads the position and size of open windows (CoreGraphics on the Mac, 
 on Windows) so the snow knows where to land. It doesn't read window contents, doesn't need Screen Recording or
 Accessibility permission and never goes online.
 
+## More free apps
+
+Made by the same person. All free and open source.
+
+- **[Hup](https://github.com/Yvsleyen00941/Hup)** (Mac, Windows): a study buddy. Open TikTok or Shorts while you study and a little guy smashes the tab shut. [Website](https://yorben.me/hup/)
+- **[Snow for websites](https://github.com/Yvsleyen00941/frostline-snow)**: Frostline's snow on any website, in one line of code. [Website](https://yorben.me/snow/)
+- **[Veil](https://github.com/Yvsleyen00941/Veil)** (Mac): a focus app. The whole screen freezes over, except the one or two apps you're working in. [Website](https://yorben.me/veil/)
+- **[Rime](https://github.com/Yvsleyen00941/Rime)** (Mac): a PDF reader. Only the page is left, the rest freezes over. [Website](https://yorben.me/rime/)
+- **[Tape](https://github.com/Yvsleyen00941/Tape)** (Mac): a stock ticker in the empty corner beside the Dock. [Website](https://yorben.me/tape/)
+- **[Needle](https://github.com/Yvsleyen00941/Needle)** (Mac): what's playing, in the empty corner beside the Dock. [Website](https://yorben.me/needle/)
+- **[Cockpit](https://github.com/Yvsleyen00941/Cockpit)** (Mac, iPad): your day on one screen. [Website](https://yorben.me/cockpit/)
+- **[Waybill](https://github.com/Yvsleyen00941/Waybill)** (iPad): a delivery game in 3D. [Website](https://yorben.me/waybill/)
+
 ## Build it yourself
 
 Needs Node.js 20 or later.

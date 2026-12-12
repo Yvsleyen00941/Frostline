@@ -82,6 +82,19 @@ Frostline 是一个免费、开源的桌面下雪应用，支持 Mac 和 Windows
 Frostline 读取打开的窗口的位置和大小（Mac 上用 CoreGraphics，Windows 上用 Win32 窗口列表和 DWM），这样雪才知道该落在哪里。
 它不读取窗口内容，不需要“屏幕录制”或“辅助功能”权限，也从不联网。
 
+## 更多免费应用
+
+同一位作者的其他作品，全部免费、开源。
+
+- **[Hup](https://github.com/Yvsleyen00941/Hup)**（Mac、Windows）：学习小伙伴。学习时打开 TikTok 或 YouTube Shorts，小人会爬上来把标签页敲碎关掉。[网站](https://yorben.me/hup/)
+- **[网页下雪](https://github.com/Yvsleyen00941/frostline-snow)**：一行代码，让任何网站下起 Frostline 的雪。[网站](https://yorben.me/snow/)
+- **[Veil](https://github.com/Yvsleyen00941/Veil)**（Mac）：专注工具。整个屏幕结冰，只留下你正在用的一两个应用。[网站](https://yorben.me/veil/)
+- **[Rime](https://github.com/Yvsleyen00941/Rime)**（Mac）：PDF 阅读器。只留下页面，其余全部结冰。[网站](https://yorben.me/rime/)
+- **[Tape](https://github.com/Yvsleyen00941/Tape)**（Mac）：股票行情，放在程序坞旁边的空角落。[网站](https://yorben.me/tape/)
+- **[Needle](https://github.com/Yvsleyen00941/Needle)**（Mac）：正在播放的音乐，放在程序坞旁边的空角落。[网站](https://yorben.me/needle/)
+- **[Cockpit](https://github.com/Yvsleyen00941/Cockpit)**（Mac、iPad）：一屏看完你的一天。[网站](https://yorben.me/cockpit/)
+- **[Waybill](https://github.com/Yvsleyen00941/Waybill)**（iPad）：3D 送货游戏。[网站](https://yorben.me/waybill/)
+
 ## 自己构建
 
 需要 Node.js 20 或更高版本。
