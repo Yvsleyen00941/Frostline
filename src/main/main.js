@@ -1,6 +1,6 @@
 'use strict';
 const {
-  app, BrowserWindow, Tray, Menu, screen, ipcMain, powerMonitor, nativeImage, dialog,
+  app, BrowserWindow, Tray, Menu, screen, ipcMain, powerMonitor, nativeImage, dialog, shell,
 } = require('electron');
 const path = require('path');
 const { Store } = require('./store');
@@ -188,6 +188,10 @@ function action(name, arg) {
       break;
     case 'wake':
       wake();
+      break;
+    case 'coffee':
+      // Goes through yorben.me so the tip page can change without an update.
+      shell.openExternal('https://yorben.me/coffee/');
       break;
     default:
       break;
