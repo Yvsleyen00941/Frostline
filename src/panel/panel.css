@@ -142,6 +142,8 @@ main { position: relative; flex: 1; min-height: 0; }
 .ic.plow { background: linear-gradient(145deg, #ff7a6e, #d8232f); }
 .ic.clear { background: linear-gradient(145deg, #ffe48a, #f0a92a); color: #3b2500; }
 .ic.moon { background: linear-gradient(145deg, #a79bff, #5b4fd6); }
+.ic.cup { background: linear-gradient(145deg, #ffcf94, #d9772e); color: #3a1c00; }
+.ic.cup svg { width: 19px; height: 19px; }
 .tile.snoozed { box-shadow: inset 0 0 0 1px rgba(167, 155, 255, 0.55); background: rgba(167, 155, 255, 0.12); }
 
 /* snooze sheet */
@@ -183,7 +185,8 @@ input[type=range]:active::-webkit-slider-thumb { transform: scale(1.18); box-sha
 
 /* toggles */
 .toggles { padding: 4px 14px; }
-.store .toggles { display: none; }
+/* Store build: Windows ignores the Run key from a packaged app, so only the login card is hidden. */
+.store .toggles:has([data-set="launchAtLogin"]) { display: none; }
 .toggle { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; }
 .toggle + .toggle { border-top: 1px solid rgba(255, 255, 255, 0.06); }
 .toggle span { display: flex; flex-direction: column; gap: 2px; }
@@ -195,6 +198,18 @@ input[type=range]:active::-webkit-slider-thumb { transform: scale(1.18); box-sha
 .toggle input:checked + i { background: linear-gradient(90deg, var(--ice-2), var(--ice)); }
 .toggle input:checked + i::after { transform: translateX(15px); }
 #q-hint { color: var(--faint); }
+
+/* support */
+.coffee { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; transition: background 0.2s, transform 0.45s var(--spring); }
+.coffee:hover { background: var(--card-hi); }
+.coffee:hover .ic { transform: translateY(-2px) rotate(-4deg); }
+.coffee:active { transform: scale(0.98); }
+.coffee .ic { flex: none; }
+.coffee-text { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.coffee-text b { font-size: 12.5px; font-weight: 600; }
+.coffee-text small { color: var(--faint); font-size: 11px; }
+.coffee-go { color: var(--faint); font-size: 14px; transition: transform 0.3s var(--ease), color 0.2s; }
+.coffee:hover .coffee-go { color: #ffcf94; transform: translate(2px, -2px); }
 
 /* ------------------------------------------------------------------ folders */
 .intro { display: flex; flex-direction: column; gap: 3px; margin-bottom: 10px; }

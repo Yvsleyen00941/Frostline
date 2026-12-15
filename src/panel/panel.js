@@ -203,6 +203,7 @@ $$('#snooze-opts button').forEach((b) => b.addEventListener('click', () => {
   toast(b.dataset.min === 'tomorrow' ? 'Sleep tight – see you tomorrow 🌙' : `Snoozing for ${b.textContent} 🌙`);
 }));
 $('#wake').addEventListener('click', () => { api.action('wake'); $('#snooze-sheet').classList.remove('open'); toast('Good morning! ❄️'); });
+$('#coffee').addEventListener('click', () => api.action('coffee'));
 $('#quit').addEventListener('click', () => api.quit());
 
 let toastT = 0;
