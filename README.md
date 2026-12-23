@@ -13,6 +13,8 @@ Snow piles up on your windows. A little red plow comes to clear it.
 
 **Download v0.1.2:** [Microsoft Store](https://apps.microsoft.com/detail/9nzhkqnk4cg5?referrer=appbadge&mode=direct) · [Windows installer](https://github.com/Yvsleyen00941/Frostline/releases/download/v0.1.2/Frostline-Windows-x64-Setup-v0.1.2.exe) · [Windows portable](https://github.com/Yvsleyen00941/Frostline/releases/download/v0.1.2/Frostline-Windows-x64-Portable-v0.1.2.exe) · [Mac (Apple silicon)](https://github.com/Yvsleyen00941/Frostline/releases/download/v0.1.2/Frostline-macOS-arm64-v0.1.2.dmg) · [Mac (Intel)](https://github.com/Yvsleyen00941/Frostline/releases/download/v0.1.2/Frostline-macOS-x64-v0.1.2.dmg) · free, no account
 
+🎆 **For New Year:** [write a name in fireworks above a snowy village](https://yorben.me/new-year/) and send the link. Free, in the browser ([source](https://github.com/Yvsleyen00941/fireworks-wish)).
+
 Frostline is a free, open-source snow app for Mac and Windows. It lets it snow on your desktop, for real. Flakes land on the top edge of every open window and pile up
 into soft, lumpy drifts that hang over the edge. They slide off rounded corners, fly off when you fling a window
 and get brushed away by your cursor. Every so often a small red snowplow pops onto each ledge, shoves the snow

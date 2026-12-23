@@ -13,6 +13,8 @@
 
 **下载 v0.1.2：** [Microsoft Store](https://apps.microsoft.com/detail/9nzhkqnk4cg5?referrer=appbadge&mode=direct) · [Windows 安装版](https://github.com/Yvsleyen00941/Frostline/releases/download/v0.1.2/Frostline-Windows-x64-Setup-v0.1.2.exe) · [Windows 便携版](https://github.com/Yvsleyen00941/Frostline/releases/download/v0.1.2/Frostline-Windows-x64-Portable-v0.1.2.exe) · [Mac（Apple 芯片）](https://github.com/Yvsleyen00941/Frostline/releases/download/v0.1.2/Frostline-macOS-arm64-v0.1.2.dmg) · [Mac（Intel）](https://github.com/Yvsleyen00941/Frostline/releases/download/v0.1.2/Frostline-macOS-x64-v0.1.2.dmg) · 免费，无需注册
 
+🎆 **跨年：** [用烟花在雪村上空写出一个名字](https://yorben.me/new-year/zh/)，再把链接发给对方。免费，浏览器直接打开（[源码](https://github.com/Yvsleyen00941/fireworks-wish/blob/main/README.zh-CN.md)）。
+
 Frostline 是一个免费、开源的桌面下雪应用，支持 Mac 和 Windows。它让你的桌面真的下雪：雪花落在每个打开的窗口顶部，
 慢慢堆成松软、起伏的雪堆，从窗口边缘垂下来。雪会从圆角滑落，甩动窗口时会被甩飞，鼠标划过也会把雪扫开。
 每隔一段时间，一辆红色的小铲雪车会出现在每个窗口顶上，用铲子把雪推走，从边上倒下去。
