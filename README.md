@@ -98,9 +98,10 @@ Accessibility permission and never goes online.
 
 ## More free apps
 
-Made by the same person. All free and open source.
+Made by the same person. All free, most of them open source.
 
 - **[Hup](https://github.com/Yvsleyen00941/Hup)** (Mac, Windows): a study buddy. Open TikTok or Shorts while you study and a little guy smashes the tab shut. [Website](https://yorben.me/hup/)
+- **[Selkie](https://github.com/Yvsleyen00941/Selkie)** (Mac): your trackpad's edges as sliders. Hold right ⌘ and slide: volume rises like a tide, brightness like the sun. [Website](https://yorben.me/selkie/)
 - **[Snow for websites](https://github.com/Yvsleyen00941/frostline-snow)**: Frostline's snow on any website, in one line of code. [Website](https://yorben.me/snow/)
 - **[Veil](https://github.com/Yvsleyen00941/Veil)** (Mac): a focus app. The whole screen freezes over, except the one or two apps you're working in. [Website](https://yorben.me/veil/)
 - **[Rime](https://github.com/Yvsleyen00941/Rime)** (Mac): a PDF reader. Only the page is left, the rest freezes over. [Website](https://yorben.me/rime/)
