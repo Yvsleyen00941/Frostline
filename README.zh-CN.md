@@ -86,9 +86,10 @@ Frostline 读取打开的窗口的位置和大小（Mac 上用 CoreGraphics，Wi
 
 ## 更多免费应用
 
-同一位作者的其他作品，全部免费、开源。
+同一位作者的其他作品，全部免费，大部分开源。
 
 - **[Hup](https://github.com/Yvsleyen00941/Hup)**（Mac、Windows）：学习小伙伴。学习时打开 TikTok 或 YouTube Shorts，小人会爬上来把标签页敲碎关掉。[网站](https://yorben.me/hup/)
+- **[Selkie](https://github.com/Yvsleyen00941/Selkie)**（Mac）：把触控板边缘变成滑杆。按住右 ⌘ 滑动，音量像潮水上涨，亮度像太阳升起。[网站](https://yorben.me/selkie/)
 - **[网页下雪](https://github.com/Yvsleyen00941/frostline-snow)**：一行代码，让任何网站下起 Frostline 的雪。[网站](https://yorben.me/snow/)
 - **[Veil](https://github.com/Yvsleyen00941/Veil)**（Mac）：专注工具。整个屏幕结冰，只留下你正在用的一两个应用。[网站](https://yorben.me/veil/)
 - **[Rime](https://github.com/Yvsleyen00941/Rime)**（Mac）：PDF 阅读器。只留下页面，其余全部结冰。[网站](https://yorben.me/rime/)
