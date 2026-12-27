@@ -100,6 +100,10 @@ Accessibility permission and never goes online.
 
 Made by the same person. All free, most of them open source.
 
+[![The world's volume, live](https://world-volume.yorben.workers.dev/badge.svg)](https://yorben.me/volume/)
+
+<sub>That's one volume slider for the whole world, live. Anybody can change it, so click and drag.</sub>
+
 - **[Hup](https://github.com/Yvsleyen00941/Hup)** (Mac, Windows): a study buddy. Open TikTok or Shorts while you study and a little guy smashes the tab shut. [Website](https://yorben.me/hup/)
 - **[Selkie](https://github.com/Yvsleyen00941/Selkie)** (Mac): your trackpad's edges as sliders. Hold right ⌘ and slide: volume rises like a tide, brightness like the sun. [Website](https://yorben.me/selkie/)
 - **[Snow for websites](https://github.com/Yvsleyen00941/frostline-snow)**: Frostline's snow on any website, in one line of code. [Website](https://yorben.me/snow/)
