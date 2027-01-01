@@ -105,6 +105,7 @@ Made by the same person. All free, most of them open source.
 <sub>That's one volume slider for the whole world, live. Anybody can change it, so click and drag.</sub>
 
 - **[Hup](https://github.com/Yvsleyen00941/Hup)** (Mac, Windows): a study buddy. Open TikTok or Shorts while you study and a little guy smashes the tab shut. [Website](https://yorben.me/hup/)
+- **[Ember](https://github.com/Yvsleyen00941/Ember)** (Mac, Windows): shows which app is making your computer hot or filling its memory, with a short glow on that app's own window. [Website](https://yorben.me/ember/)
 - **[Selkie](https://github.com/Yvsleyen00941/Selkie)** (Mac): your trackpad's edges as sliders. Hold right ⌘ and slide: volume rises like a tide, brightness like the sun. [Website](https://yorben.me/selkie/)
 - **[Snow for websites](https://github.com/Yvsleyen00941/frostline-snow)**: Frostline's snow on any website, in one line of code. [Website](https://yorben.me/snow/)
 - **[Veil](https://github.com/Yvsleyen00941/Veil)** (Mac): a focus app. The whole screen freezes over, except the one or two apps you're working in. [Website](https://yorben.me/veil/)
